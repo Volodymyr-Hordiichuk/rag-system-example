@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music RAG</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">🎵</span>
+      <div>
+        <h1>Music RAG</h1>
+      </div>
+    </div>
+    <nav>
+      <button class="tab-btn active" data-tab="chat">💬 Chat</button>
+      <button class="tab-btn" data-tab="hood">🔬 Under the hood</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="chat" class="tab active">
+      <div id="messages">
+        <div id="welcome" class="welcome">
+          <h2>Ask me about music</h2>
+          <p>Answers come from articles about Michael Jackson, Nirvana, Queen, Kendrick Lamar,
+             Daft Punk and the US music industry, plus facts from the Task 1 ontology.</p>
+          <div class="examples">
+            <button>Who played drums on Smells Like Teen Spirit?</button>
+            <button>Why was Thriller added to the National Recording Registry?</button>
+            <button>How much of US music revenue comes from streaming?</button>
+            <button>Why did Kendrick Lamar win the Pulitzer Prize?</button>
+          </div>
+        </div>
+      </div>
+      <form id="ask">
+        <input id="question" placeholder="Ask a question …" autocomplete="off" autofocus>
+        <button type="submit">Ask</button>
+      </form>
+    </section>
+
+    <section id="hood" class="tab">
+      <div id="trace"><p class="muted">Ask a question first – its journey through the system will appear here.</p></div>
+    </section>
+  </main>
+</body>
+</html>

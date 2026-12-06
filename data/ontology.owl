@@ -1,0 +1,1751 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/student/ontologies/2025/music-streaming#"
+     xml:base="http://www.semanticweb.org/student/ontologies/2025/music-streaming"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming">
+        <rdfs:comment>Music streaming catalog ontology: artists, releases, tracks, genres, users, playlists and record labels.</rdfs:comment>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#appearsOn -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#appearsOn">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasTrack"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#byArtist -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#byArtist">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Artist"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#containsTrack -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#containsTrack">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Playlist"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#createdBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#createdBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Playlist"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Agent"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#follows -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#follows">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#User"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Artist"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#fromCountry -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#fromCountry">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Artist"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Country"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasFeaturedArtist -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasFeaturedArtist">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#performedBy"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Artist"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasGenre -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasGenre">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Genre"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasMember -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasMember">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#memberOf"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Band"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasSubscription -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasSubscription">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#User"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#SubscriptionPlan"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasTrack -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasTrack">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#isSubsidiaryOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#isSubsidiaryOf">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RecordLabel"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RecordLabel"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#memberOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#memberOf">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Band"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#performedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#performedBy">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#performs"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Artist"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#performs -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#performs">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Artist"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#publishedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#publishedBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RecordLabel"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#durationSeconds -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#durationSeconds">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#formedYear -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#formedYear">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Band"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#isExplicit -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#isExplicit">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#releaseYear -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#releaseYear">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Agent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Agent">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Album -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Album">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Artist -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Artist">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Agent"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Band -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Band">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Artist"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasMember"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasMember"/>
+                <owl:allValuesFrom rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasMember"/>
+                <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#SoloArtist"/>
+        <rdfs:comment xml:lang="en">A music group with at least two members.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#BritishArtist -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#BritishArtist">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Artist"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#fromCountry"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:oneOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#United_Kingdom"/>
+                                </owl:oneOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Artist"/>
+        <rdfs:comment xml:lang="en">Any artist whose country of origin is the United Kingdom.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#CatalogItem -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#CatalogItem">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Collaboration -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Collaboration">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasFeaturedArtist"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Artist"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+        <rdfs:comment xml:lang="en">A track with at least one featured artist.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Compilation -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Compilation">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Album"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Country -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Country">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Dance_Pop -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Dance_Pop">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Pop"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Disco -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Disco">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Funk"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#EP -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#EP">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#EditorialPlaylist -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#EditorialPlaylist">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Playlist"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#createdBy"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#EditorialTeam"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Playlist"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#EditorialTeam -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#EditorialTeam">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Organization"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Electronic -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Electronic">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Genre"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#ExplicitTrack -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#ExplicitTrack">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#isExplicit"/>
+                        <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#FamilyPlan -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#FamilyPlan">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#PremiumPlan"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#FreePlan -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#FreePlan">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#SubscriptionPlan"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#PremiumPlan"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#FreeUser -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#FreeUser">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#User"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasSubscription"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#FreePlan"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#User"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#French_House -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#French_House">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Electronic"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Funk -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Funk">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Genre"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Genre -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Genre">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Grunge -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Grunge">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Rock"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Hip_Hop -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Hip_Hop">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Genre"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#ImprintLabel -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#ImprintLabel">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RecordLabel"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#isSubsidiaryOf"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#MajorLabel"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RecordLabel"/>
+        <rdfs:comment xml:lang="en">A label owned (directly or indirectly) by a major label. Inferred via transitive isSubsidiaryOf.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#IndependentLabel -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#IndependentLabel">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RecordLabel"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#MajorLabel"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#IndividualPlan -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#IndividualPlan">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#PremiumPlan"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#LongTrack -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#LongTrack">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#durationSeconds"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">360</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+        <rdfs:comment xml:lang="en">A track of 6 minutes or more.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#MajorLabel -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#MajorLabel">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RecordLabel"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Organization -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Organization">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Agent"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Agent"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Playlist -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Playlist">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#CatalogItem"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#createdBy"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Agent"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#containsTrack"/>
+                <owl:allValuesFrom rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Pop -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Pop">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Genre"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#PremiumPlan -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#PremiumPlan">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#SubscriptionPlan"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#PremiumUser -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#PremiumUser">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#User"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasSubscription"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#PremiumPlan"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#User"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Progressive_Rock -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Progressive_Rock">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Rock"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#RadioFriendlyTrack -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RadioFriendlyTrack">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#durationSeconds"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">240</xsd:maxInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#isExplicit"/>
+                        <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</owl:hasValue>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+        <rdfs:comment xml:lang="en">A non-explicit track of at most 4 minutes.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#RecordLabel -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RecordLabel">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Organization"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#CatalogItem"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#byArtist"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Artist"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasTrack"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#publishedBy"/>
+                <owl:allValuesFrom rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RecordLabel"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release_1970s -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release_1970s">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#releaseYear"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1970</xsd:minInclusive>
+                                    </rdf:Description>
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1980</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release_1980s -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release_1980s">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#releaseYear"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1980</xsd:minInclusive>
+                                    </rdf:Description>
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1990</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release_1990s -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release_1990s">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#releaseYear"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1990</xsd:minInclusive>
+                                    </rdf:Description>
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2000</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release_2000s -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release_2000s">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#releaseYear"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2000</xsd:minInclusive>
+                                    </rdf:Description>
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2010</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release_2010s -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release_2010s">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#releaseYear"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2010</xsd:minInclusive>
+                                    </rdf:Description>
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2020</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release_2020s -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release_2020s">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#releaseYear"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2020</xsd:minInclusive>
+                                    </rdf:Description>
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2030</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Rock -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Rock">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Genre"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#RockTrack -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RockTrack">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasGenre"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Rock"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Single -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Single">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#SoloArtist -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#SoloArtist">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Artist"/>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#StudentPlan -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#StudentPlan">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#SubscriptionPlan"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#SubscriptionPlan -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#SubscriptionPlan">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#CatalogItem"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#appearsOn"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasGenre"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Genre"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#performedBy"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Artist"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Trap -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Trap">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Hip_Hop"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#User -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#User">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Agent"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#hasSubscription"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#SubscriptionPlan"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#UserPlaylist -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#UserPlaylist">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Playlist"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#createdBy"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#User"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Playlist"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#A_Night_at_the_Opera -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#A_Night_at_the_Opera">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Album"/>
+        <byArtist rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Queen"/>
+        <publishedBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#EMI_Records"/>
+        <releaseYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1975</releaseYear>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Annas_Workout_Mix -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Annas_Workout_Mix">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Playlist"/>
+        <containsTrack rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Dont_Start_Now"/>
+        <containsTrack rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Get_Lucky"/>
+        <containsTrack rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#HUMBLE"/>
+        <createdBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#user_anna"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Billie_Jean -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Billie_Jean">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+        <appearsOn rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Thriller"/>
+        <hasGenre rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_dance_pop"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Michael_Jackson"/>
+        <durationSeconds rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">294</durationSeconds>
+        <isExplicit rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isExplicit>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Bohemian_Rhapsody -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Bohemian_Rhapsody">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+        <appearsOn rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#A_Night_at_the_Opera"/>
+        <appearsOn rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Greatest_Hits"/>
+        <hasGenre rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_progressive_rock"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Queen"/>
+        <durationSeconds rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">355</durationSeconds>
+        <isExplicit rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isExplicit>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Brian_May -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Brian_May">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Columbia_Records -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Columbia_Records">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RecordLabel"/>
+        <isSubsidiaryOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Sony_Music"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#DAMN -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#DAMN">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Album"/>
+        <byArtist rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Kendrick_Lamar"/>
+        <publishedBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Interscope_Records"/>
+        <publishedBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Top_Dawg_Entertainment"/>
+        <releaseYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2017</releaseYear>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#DGC_Records -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#DGC_Records">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RecordLabel"/>
+        <isSubsidiaryOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Geffen_Records"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Daft_Punk -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Daft_Punk">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Band"/>
+        <fromCountry rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#France"/>
+        <hasMember rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Guy-Manuel_de_Homem-Christo"/>
+        <hasMember rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Thomas_Bangalter"/>
+        <formedYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1993</formedYear>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Dave_Grohl -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Dave_Grohl">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Discovery -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Discovery">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Album"/>
+        <byArtist rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Daft_Punk"/>
+        <publishedBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Virgin_Records"/>
+        <releaseYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2001</releaseYear>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Dont_Start_Now -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Dont_Start_Now">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+        <appearsOn rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Future_Nostalgia"/>
+        <hasGenre rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_dance_pop"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Dua_Lipa"/>
+        <durationSeconds rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">183</durationSeconds>
+        <isExplicit rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isExplicit>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Dua_Lipa -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Dua_Lipa">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#SoloArtist"/>
+        <fromCountry rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#United_Kingdom"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#EMI_Records -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#EMI_Records">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RecordLabel"/>
+        <isSubsidiaryOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Universal_Music_Group"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Epic_Records -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Epic_Records">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RecordLabel"/>
+        <isSubsidiaryOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Sony_Music"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#France -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#France">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Country"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Freddie_Mercury -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Freddie_Mercury">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Future_Nostalgia -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Future_Nostalgia">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Album"/>
+        <byArtist rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Dua_Lipa"/>
+        <publishedBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Warner_Records"/>
+        <releaseYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2020</releaseYear>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Geffen_Records -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Geffen_Records">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RecordLabel"/>
+        <isSubsidiaryOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Universal_Music_Group"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Get_Lucky -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Get_Lucky">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+        <appearsOn rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Get_Lucky_Single"/>
+        <appearsOn rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Random_Access_Memories"/>
+        <hasFeaturedArtist rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Nile_Rodgers"/>
+        <hasFeaturedArtist rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Pharrell_Williams"/>
+        <hasGenre rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_disco"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Daft_Punk"/>
+        <durationSeconds rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">369</durationSeconds>
+        <isExplicit rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isExplicit>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Get_Lucky_Single -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Get_Lucky_Single">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Single"/>
+        <byArtist rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Daft_Punk"/>
+        <publishedBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Columbia_Records"/>
+        <releaseYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2013</releaseYear>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Greatest_Hits -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Greatest_Hits">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Compilation"/>
+        <byArtist rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Queen"/>
+        <publishedBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#EMI_Records"/>
+        <releaseYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1981</releaseYear>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Guy-Manuel_de_Homem-Christo -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Guy-Manuel_de_Homem-Christo">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#HUMBLE -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#HUMBLE">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+        <appearsOn rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#DAMN"/>
+        <hasGenre rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_trap"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Kendrick_Lamar"/>
+        <durationSeconds rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">177</durationSeconds>
+        <isExplicit rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isExplicit>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Interscope_Records -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Interscope_Records">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RecordLabel"/>
+        <isSubsidiaryOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Universal_Music_Group"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#John_Deacon -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#John_Deacon">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Kendrick_Lamar -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Kendrick_Lamar">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#SoloArtist"/>
+        <fromCountry rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#United_States"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Krist_Novoselic -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Krist_Novoselic">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Kurt_Cobain -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Kurt_Cobain">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Michael_Jackson -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Michael_Jackson">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#SoloArtist"/>
+        <fromCountry rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#United_States"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#My_band -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#My_band">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Band"/>
+        <formedYear rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1234</formedYear>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Nevermind -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Nevermind">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Album"/>
+        <byArtist rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Nirvana"/>
+        <publishedBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#DGC_Records"/>
+        <releaseYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1991</releaseYear>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Nile_Rodgers -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Nile_Rodgers">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#SoloArtist"/>
+        <fromCountry rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#United_States"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Nirvana -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Nirvana">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Band"/>
+        <fromCountry rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#United_States"/>
+        <hasMember rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Dave_Grohl"/>
+        <hasMember rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Krist_Novoselic"/>
+        <hasMember rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Kurt_Cobain"/>
+        <formedYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1987</formedYear>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#One_More_Time -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#One_More_Time">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+        <appearsOn rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Discovery"/>
+        <hasGenre rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_french_house"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Daft_Punk"/>
+        <durationSeconds rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">320</durationSeconds>
+        <isExplicit rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isExplicit>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Pharrell_Williams -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Pharrell_Williams">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#SoloArtist"/>
+        <fromCountry rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#United_States"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Platform_Editors -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Platform_Editors">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#EditorialTeam"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Queen -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Queen">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Band"/>
+        <fromCountry rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#United_Kingdom"/>
+        <hasMember rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Brian_May"/>
+        <hasMember rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Freddie_Mercury"/>
+        <hasMember rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#John_Deacon"/>
+        <hasMember rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Roger_Taylor"/>
+        <formedYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1970</formedYear>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Random_Access_Memories -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Random_Access_Memories">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Album"/>
+        <byArtist rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Daft_Punk"/>
+        <publishedBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Columbia_Records"/>
+        <releaseYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2013</releaseYear>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Rock_Classics -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Rock_Classics">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Playlist"/>
+        <containsTrack rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Bohemian_Rhapsody"/>
+        <containsTrack rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Smells_Like_Teen_Spirit"/>
+        <createdBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Platform_Editors"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Roger_Taylor -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Roger_Taylor">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Smells_Like_Teen_Spirit -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Smells_Like_Teen_Spirit">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+        <appearsOn rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Nevermind"/>
+        <hasGenre rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_grunge"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Nirvana"/>
+        <durationSeconds rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">301</durationSeconds>
+        <isExplicit rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isExplicit>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Sony_Music -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Sony_Music">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#MajorLabel"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Thomas_Bangalter -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Thomas_Bangalter">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Person"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Thriller -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Thriller">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Album"/>
+        <byArtist rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Michael_Jackson"/>
+        <publishedBy rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Epic_Records"/>
+        <releaseYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1982</releaseYear>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Top_Dawg_Entertainment -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Top_Dawg_Entertainment">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#IndependentLabel"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#United_Kingdom -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#United_Kingdom">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Country"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#United_States -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#United_States">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Country"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Universal_Music_Group -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Universal_Music_Group">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#MajorLabel"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Virgin_Records -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Virgin_Records">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RecordLabel"/>
+        <isSubsidiaryOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Universal_Music_Group"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Warner_Music_Group -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Warner_Music_Group">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#MajorLabel"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#Warner_Records -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Warner_Records">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#RecordLabel"/>
+        <isSubsidiaryOf rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Warner_Music_Group"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#free_tier -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#free_tier">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#FreePlan"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_dance_pop -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_dance_pop">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Dance_Pop"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_disco -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_disco">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Disco"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_french_house -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_french_house">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#French_House"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_grunge -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_grunge">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Grunge"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_progressive_rock -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_progressive_rock">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Progressive_Rock"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_trap -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#genre_trap">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Trap"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#premium_family -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#premium_family">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#FamilyPlan"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#premium_individual -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#premium_individual">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#IndividualPlan"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#premium_student -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#premium_student">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#StudentPlan"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#user_anna -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#user_anna">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#User"/>
+        <follows rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Dua_Lipa"/>
+        <follows rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Kendrick_Lamar"/>
+        <hasSubscription rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#premium_student"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/student/ontologies/2025/music-streaming#user_tom -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#user_tom">
+        <rdf:type rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#User"/>
+        <follows rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Nirvana"/>
+        <follows rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Queen"/>
+        <hasSubscription rdf:resource="http://www.semanticweb.org/student/ontologies/2025/music-streaming#free_tier"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Agent"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#CatalogItem"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Country"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Genre"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#SubscriptionPlan"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Album"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#EP"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Single"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Electronic"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Funk"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Hip_Hop"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Pop"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Rock"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#FamilyPlan"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#IndividualPlan"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#StudentPlan"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Playlist"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Track"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release_1970s"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release_1980s"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release_1990s"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release_2000s"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release_2010s"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/student/ontologies/2025/music-streaming#Release_2020s"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
